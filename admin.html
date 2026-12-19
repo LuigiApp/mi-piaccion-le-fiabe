@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Area riservata — Mi piaccion le fiabe</title>
 <link rel="stylesheet" href="site.css">
-<script type="module" src="admin.bundle.mjs"></script>
+<script type="module" src="admin-csv-v2.mjs"></script>
 </head>
 <body>
 <header class="bar"><a class="brand" href="./">Mi piaccion le fiabe raccontane altre</a><a href="./">Torna all’invito</a></header>
@@ -23,7 +23,8 @@
 </form>
 <p class="status" id="admin-status" role="status" tabindex="-1"></p>
 <section id="admin-data" hidden aria-label="Risposte registrate">
-<div class="admin-actions"><button type="button" class="confirm" id="refresh">Aggiorna</button><button type="button" class="confirm" id="export-csv" aria-describedby="export-note">Scarica CSV</button><button type="button" class="confirm" id="logout">Esci</button></div>
+<div class="admin-actions"><button type="button" class="confirm" id="refresh">Aggiorna</button><button type="button" class="confirm" id="export-csv" aria-describedby="export-note">Prepara CSV</button><button type="button" class="confirm" id="logout">Esci</button></div>
+<p id="csv-ready" hidden><a id="csv-link" class="confirm" style="display:inline-block" download="risposte-rsvp.csv">Scarica CSV</a></p>
 <p id="export-note" class="privacy">CSV per Excel: esito e numero di partecipanti, senza nomi o recapiti.</p>
 <dl id="totals" class="totals"></dl>
 <h2>Elenco delle risposte</h2>
