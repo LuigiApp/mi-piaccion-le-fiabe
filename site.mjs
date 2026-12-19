@@ -28,8 +28,19 @@ function numericFields() {
 function clearCustom() {
   for (const name of ['full_name', 'adults', 'vegetarians', 'phone']) field(name).setCustomValidity('');
 }
-form.addEventListener('change', () => { numericFields(); clearCustom(); });
-form.addEventListener('input', clearCustom);
+function updateVegetarianLimit() {
+  const adults = field('adults').valueAsNumber;
+  const children = field('children').valueAsNumber;
+  const max = Number.isInteger(adults) && Number.isInteger(children) ? Math.min(30, Math.max(0, adults + children)) : 30;
+  field('vegetarians').max = String(max);
+  if (attending() && field('vegetarians').valueAsNumber > max) {
+    field('vegetarians').setCustomValidity('I vegetariani non possono superare la somma di adulti e bambini.');
+  }
+}
+function updateForm() { numericFields(); clearCustom(); updateVegetarianLimit(); }
+form.addEventListener('change', updateForm);
+form.addEventListener('input', updateForm);
+updateVegetarianLimit();
 numericFields();
 submit.disabled = !configured;
 if (!configured) show('Il modulo non è ancora attivo.');
@@ -68,12 +79,16 @@ form.addEventListener('submit', async event => {
       headers: { apikey: config.publishableKey, 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(12000), body: JSON.stringify(payload),
     });
+    if (response.status === 409) {
+      show('Non è stato possibile registrare la risposta con questa email. Controlla l’indirizzo o contatta chi organizza se hai già risposto.', 'error', true);
+      return;
+    }
     if (!response.ok || await response.json() !== true) throw new Error('Invio non confermato');
     done = true;
     document.querySelector('#rsvp-label').textContent = 'Risposta registrata';
     form.reset();
     form.hidden = true;
-    show('Grazie! La tua risposta risulta registrata. Se avevi già risposto con questa mail, resta valida la prima risposta.', 'success', true);
+    show('Grazie! La tua risposta è stata registrata.', 'success', true);
   } catch {
     show('Non è stato possibile verificare il salvataggio. Riprova: la stessa mail non verrà registrata due volte.', 'error', true);
   } finally {
