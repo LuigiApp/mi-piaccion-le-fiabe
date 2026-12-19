@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Area riservata — Mi piaccion le fiabe</title>
+<link rel="stylesheet" href="site.css">
+<script type="module" src="admin.bundle.mjs"></script>
+</head>
+<body>
+<header class="bar"><a class="brand" href="./">Mi piaccion le fiabe raccontane altre</a><a href="./">Torna all’invito</a></header>
+<main class="content admin-page">
+<section class="card admin-card" aria-labelledby="admin-title">
+<p class="eyebrow">Area riservata</p>
+<h1 id="admin-title">Risposte RSVP</h1>
+<p class="intro" id="login-intro">Accedi con l’email e la password dell’amministratore per consultare le risposte.</p>
+<form id="admin-login" autocomplete="on">
+<label class="field">Email amministratore<input name="email" type="email" autocomplete="username" required maxlength="254"></label>
+<label class="field">Password<input name="password" type="password" autocomplete="current-password" required></label>
+<button class="confirm" type="submit" disabled>Accedi</button>
+</form>
+<p class="status" id="admin-status" role="status" tabindex="-1"></p>
+<section id="admin-data" hidden aria-label="Risposte registrate">
+<div class="admin-actions"><button type="button" class="confirm" id="refresh">Aggiorna</button><button type="button" class="confirm" id="logout">Esci</button></div>
+<dl id="totals" class="totals"></dl>
+<h2>Elenco delle risposte</h2>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Tabella delle risposte RSVP">
+<table><thead><tr><th scope="col">Data e ora</th><th scope="col">Nome e cognome</th><th scope="col">Ci sarà?</th><th scope="col">Adulti</th><th scope="col">Bambini</th><th scope="col">Di cui vegetariani</th><th scope="col">Mail</th><th scope="col">Telefono</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+<div class="admin-actions" aria-label="Paginazione"><button type="button" class="confirm" id="previous">Precedente</button><button type="button" class="confirm" id="next">Successiva</button></div>
+</section>
+<noscript>Attiva JavaScript per accedere all’area riservata.</noscript>
+</section>
+</main>
+</body>
+</html>

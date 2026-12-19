@@ -70,6 +70,7 @@ form.addEventListener('submit', async event => {
     });
     if (!response.ok || await response.json() !== true) throw new Error('Invio non confermato');
     done = true;
+    document.querySelector('#rsvp-label').textContent = 'Risposta registrata';
     form.reset();
     form.hidden = true;
     show('Grazie! La tua risposta risulta registrata. Se avevi già risposto con questa mail, resta valida la prima risposta.', 'success', true);
