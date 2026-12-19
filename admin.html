@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Area riservata — Mi piaccion le fiabe</title>
 <link rel="stylesheet" href="site.css">
-<script type="module" src="admin-csv-v2.mjs"></script>
+<script type="module" src="admin-search-v3.mjs"></script>
 </head>
 <body>
 <header class="bar"><a class="brand" href="./">Mi piaccion le fiabe raccontane altre</a><a href="./">Torna all’invito</a></header>
@@ -28,6 +28,13 @@
 <p id="export-note" class="privacy">CSV per Excel: esito e numero di partecipanti, senza nomi o recapiti.</p>
 <dl id="totals" class="totals"></dl>
 <h2>Elenco delle risposte</h2>
+<form id="rsvp-search" role="search" aria-label="Cerca risposte RSVP">
+  <label class="field" for="search-term">Nome o email
+    <input id="search-term" type="search" maxlength="254" autocomplete="off" placeholder="Cerca anche con un nome o un indirizzo parziale">
+  </label>
+  <div class="admin-actions"><button class="confirm" id="search-submit" type="submit">Cerca</button><button class="confirm" id="search-clear" type="button">Azzera</button></div>
+</form>
+<p id="search-status" class="status" role="status"></p>
 <div class="table-scroll" tabindex="0" role="region" aria-label="Tabella delle risposte RSVP">
 <table><thead><tr><th scope="col">Data e ora</th><th scope="col">Nome e cognome</th><th scope="col">Ci sarà?</th><th scope="col">Adulti</th><th scope="col">Bambini</th><th scope="col">Di cui vegetariani</th><th scope="col">Mail</th><th scope="col">Telefono</th></tr></thead><tbody id="rows"></tbody></table>
 </div>
