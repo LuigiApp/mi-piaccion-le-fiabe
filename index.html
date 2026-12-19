@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Mi piaccion le fiabe raccontane altre</title>
+<link rel="stylesheet" href="site.css">
+<script type="module" src="site.mjs"></script>
+</head>
+<body>
+<header class="bar"><a class="brand" href="#inizio">Mi piaccion le fiabe raccontane altre</a><a href="#rsvp">RSVP <span aria-hidden="true">↓</span></a></header>
+<main id="inizio">
+  <div class="poster">
+    <picture><source media="(max-width: 700px)" srcset="invito-mobile.webp"><img src="invito.webp" width="1500" height="2105" alt="Locandina dei 50 anni: un uomo e un bambino accanto a un’auto d’epoca. Sabato 16 gennaio dalle 13:00." fetchpriority="high"></picture>
+    <span class="badge" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="28" fill="currentColor" stroke="#18162a" stroke-width="2.5"/><ellipse cx="23" cy="25" rx="3.6" ry="5" fill="#18162a"/><ellipse cx="41" cy="25" rx="3.6" ry="5" fill="#18162a"/><path d="M18 37q14 15 28 0" fill="none" stroke="#18162a" stroke-width="3.4" stroke-linecap="round"/></svg></span>
+  </div>
+  <div class="content">
+    <section class="card" id="rsvp" aria-labelledby="page-title">
+      <p class="eyebrow">Conferma la tua presenza</p>
+      <h1 id="page-title">Mi piaccion le fiabe raccontane altre</h1>
+      <p class="intro">Dicci se ci sarai entro il 3 gennaio. La risposta viene registrata solo dopo la conferma.</p>
+      <form id="reply">
+        <fieldset><legend>Ci sarai? <span aria-hidden="true">*</span></legend>
+          <div class="answers">
+            <label><input type="radio" name="attendance" value="yes" checked required><span>Sì, ci sono <b aria-hidden="true">🥂</b></span></label>
+            <label><input type="radio" name="attendance" value="no" required><span>No, non posso <b aria-hidden="true">💙</b></span></label>
+          </div>
+        </fieldset>
+        <label class="field">Nome e cognome *<input name="full_name" autocomplete="name" minlength="3" maxlength="120" placeholder="Es. Mario Rossi" required></label>
+        <fieldset id="counts" class="counts"><legend class="sr-only">Partecipanti</legend>
+          <label class="field" for="adults">Numero adulti<input type="number" id="adults" name="adults" min="0" max="30" step="1" value="1" required inputmode="numeric"></label>
+          <label class="field" for="children">Numero bambini<input type="number" id="children" name="children" min="0" max="30" step="1" value="0" required inputmode="numeric"></label>
+          <label class="field" for="vegetarians">Numero vegetariani<input type="number" id="vegetarians" name="vegetarians" min="0" max="30" step="1" value="0" required inputmode="numeric"></label>
+        </fieldset>
+        <label class="field">Mail *<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="nome@esempio.it" required></label>
+        <label class="field">Numero di telefono *<input name="phone" type="tel" autocomplete="tel" inputmode="tel" minlength="6" maxlength="32" placeholder="Es. +39 333 1234567" required></label>
+        <p class="privacy">I dati di contatto sono visibili solo agli organizzatori e vengono usati per gestire l’invito.</p>
+        <button class="confirm" type="submit" disabled>Conferma</button>
+      </form>
+      <p id="status" class="status" role="status" tabindex="-1"></p>
+      <noscript>Attiva JavaScript per inviare la risposta.</noscript>
+    </section>
+    <section class="card info" aria-labelledby="info-title">
+      <h2 class="eyebrow" id="info-title">Come arrivare</h2>
+      <p>Info per arrivare con la metro: Metro C uscita Mirti</p>
+      <a href="https://www.google.it/maps/place/Mirti/@41.8812916,12.5638038,17z/data=!3m1!4b1!4m6!3m5!1s0x132f625d060f7691:0x5365e1d9cf774d79!8m2!3d41.8812916!4d12.5663787!16s%2Fm%2F0134vwsd?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">Apri Google Maps <span aria-hidden="true">↗</span></a>
+    </section>
+  </div>
+</main>
+</body>
+</html>
